@@ -396,7 +396,7 @@ const langBtn = document.getElementById('langToggle');
 langBtn?.addEventListener('click', () => {
   currentLang = currentLang === 'pt' ? 'en' : 'pt';
   document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
-  langBtn.textContent = currentLang === 'pt' ? 'EN' : 'PT';
+  langBtn.textContent = currentLang === 'pt' ? 'BR' : 'EN';
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (translations[currentLang][key]) {
