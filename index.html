@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrey Matheus Brambilla — SlothForge Portfolio</title>
+  <meta name="description" content="Portfólio 3D interativo de Andrey Matheus Brambilla — Engenharia da Computação, software em produção, otimização e sistemas embarcados." />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+  <div class="forge-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/favicon.png" alt="SlothForge" class="brand-icon" />
+        <span class="mono">AndreyMatBram</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#forja" data-i18n="nav_forge">Forja 3D</a>
+        <a href="#projetos" data-i18n="nav_projects">Projetos</a>
+        <a href="#competencias" data-i18n="nav_skills">Competências</a>
+        <a href="#trajetoria" data-i18n="nav_exp">Trajetória</a>
+        <a href="#contato" data-i18n="nav_contact">Contato</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="emberToggle" class="icon-pill mono" type="button" title="Ativar/Desativar brasas">🔥</button>
+        <button id="langToggle" class="icon-pill mono" type="button" aria-label="Alternar idioma">EN</button>
+        <a class="btn btn-sm btn-primary" href="https://github.com/AndreyMatBram" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO INTERATIVO 3D -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_pill">Disponível · Trainee &amp; Júnior · Embarcados &amp; Software</span>
+          </div>
+          <h1>Andrey Matheus Brambilla</h1>
+          <p class="hero-headline" data-i18n="hero_headline">
+            Engenharia da Computação | Software em produção, otimização e sistemas embarcados
+          </p>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Bacharelando em Engenharia da Computação pelo IFSP Campus Birigui (disciplinas concluídas e TCC defendido). Atuo na manutenção de sistemas em produção na OnDigital e forjo projetos que conectam software, algoritmos genéticos e hardware/embarcados.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#forja" data-i18n="cta_forge">Explorar Forja 3D</a>
+            <a class="btn btn-ghost" href="#projetos" data-i18n="cta_projects">Ver Projetos</a>
+            <button id="copyEmailHero" class="btn btn-ghost" type="button" data-email="brambillamatheusandrey@gmail.com" data-i18n="cta_copy_email">Copiar E-mail</button>
+          </div>
+
+          <div class="hero-meta mono">
+            <span>📍 São José do Rio Preto, SP</span>
+            <span data-i18n="meta_english">🌐 Inglês C2 (EF SET 77/100)</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="voxel-frame">
+            <div class="voxel-frame-bar mono">
+              <span class="bar-title">
+                <img src="./assets/favicon.png" alt="" class="mini-logo" />
+                <span>sloth_forge_hero.glb</span>
+              </span>
+              <div class="viewer-controls">
+                <button id="toggleAnim" class="mini-btn active" type="button" title="Pausar/Tocar animação idle">⏯</button>
+                <button id="toggleRotate" class="mini-btn" type="button" title="Ativar/Pausar rotação">⟳</button>
+                <button id="resetCamera" class="mini-btn" type="button" title="Resetar câmera">⌖</button>
+              </div>
+            </div>
+
+            <div class="viewer-wrap">
+              <model-viewer
+                id="heroViewer"
+                src="./assets/sloth_forge_hero.glb"
+                poster="./assets/sloth_forge_hero_render.png"
+                alt="SlothForge — Preguiça Engenheira em bigorna incandescente com terminal e placa PCB"
+                autoplay
+                camera-controls
+                auto-rotate-delay="1800"
+                rotation-per-second="14deg"
+                camera-orbit="-10deg 74deg 105%"
+                field-of-view="26deg"
+                shadow-intensity="0.7"
+                exposure="1.05"
+                interaction-prompt="none"
+                loading="eager"
+              >
+                <img slot="poster" src="./assets/sloth_forge_hero_render.png" alt="Render SlothForge em Blockbench" class="poster-fallback" />
+              </model-viewer>
+
+              <div id="hotspotCard" class="hotspot-card collapsed" aria-live="polite">
+                <div class="hotspot-card-head">
+                  <span id="hotspotBadge" class="mono">DIORAMA 3D</span>
+                  <button id="closeHotspotCard" class="close-x" type="button" aria-label="Fechar">×</button>
+                </div>
+                <h4 id="hotspotTitle">SlothForge · Visão Geral</h4>
+                <p id="hotspotDesc">Use os botões abaixo para aproximar a câmera em cada área da forja.</p>
+              </div>
+            </div>
+
+            <div class="camera-presets mono">
+              <button class="preset-btn active" data-preset="overview" data-i18n="preset_overview">Visão Geral</button>
+              <button class="preset-btn" data-preset="pcb" data-i18n="preset_pcb">⚡ Placa PCB</button>
+              <button class="preset-btn" data-preset="terminal" data-i18n="preset_terminal">💻 Terminal</button>
+              <button class="preset-btn" data-preset="anvil" data-i18n="preset_anvil">🔥 Bigorna</button>
+              <button class="preset-btn" data-preset="sloth" data-i18n="preset_sloth">🦥 Mascote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORJA INTERATIVA DE ARTEFATOS 3D -->
+    <section id="forja" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag mono">01 // FORJA 3D INTERATIVA</span>
+          <h2 data-i18n="forge_title">Inspecione os Artefatos da Forja</h2>
+          <p class="section-sub" data-i18n="forge_sub">
+            Selecione um artefato Blockbench para girar em 3D e destacar a stack e os projetos ligados a ele.
+          </p>
+        </div>
+
+        <div class="forge-grid">
+
+          <div class="forge-selector" role="tablist" aria-label="Artefatos 3D">
+
+            <button class="artifact-tab" data-artifact="ga" role="tab" aria-selected="false">
+              <span class="tab-code mono">01 · Trabalho de Conclusão de Curso</span>
+              <strong data-i18n="art_ga_name">Algoritimos Geneticos &amp; Role Play Games</strong>
+              <span class="tab-desc" data-i18n="art_ga_short">Aplicação de tecnicas de otimizaçao industrial para a area de entretenimento</span>
+            </button>
+
+            <button class="artifact-tab active" data-artifact="pcb" role="tab" aria-selected="true">
+              <span class="tab-code mono">02 · Embarcados</span>
+              <strong data-i18n="art_pcb_name">Sistema de para controle inteligente de rega em grande escala</strong>
+              <span class="tab-desc" data-i18n="art_pcb_short">Sistemas Embarcados, Hardware &amp; Gotejamento</span>
+            </button>
+
+            <button class="artifact-tab" data-artifact="medallion" role="tab" aria-selected="false">
+              <span class="tab-code mono">03 · SLOTH</span>
+              <strong data-i18n="art_med_name">Medalhão SlothForge 3D</strong>
+              <span class="tab-desc" data-i18n="art_med_short">Calma, Paciencia &amp; Consistencia</span>
+            </button>
+          </div>
+
+          <div class="forge-pedestal">
+            <div class="pedestal-viewer-box">
+              <div class="pedestal-hud mono">
+                <span id="artifactFilename">artifact_pcb_anvil.glb</span>
+                <span id="artifactSpecs">76 KB · idle 6s · Nearest</span>
+              </div>
+              <model-viewer
+                id="artifactViewer"
+                src="./assets/artifact_pcb_anvil.glb"
+                alt="Artefato 3D interativo da SlothForge"
+                autoplay
+                camera-controls
+                auto-rotate
+                auto-rotate-delay="600"
+                rotation-per-second="22deg"
+                camera-orbit="-25deg 62deg 105%"
+                field-of-view="24deg"
+                shadow-intensity="0.7"
+                exposure="1.1"
+                interaction-prompt="none"
+              ></model-viewer>
+            </div>
+
+            <div class="pedestal-info">
+              <span id="artifactTag" class="project-badge badge-ember mono">Embarcados &amp; Hardware</span>
+              <h3 id="artifactHeading">Placa Embarcada na Bigorna</h3>
+              <p id="artifactBody">
+                Representa minha base em Engenharia da Computação: microcontroladores, eletrônica analógica e industrial, sensores, redes industriais e o projeto Goteja (irrigação automatizada em C++).
+              </p>
+              <div id="artifactTags" class="tags mono">
+                <span>C / C++</span><span>Microcontroladores</span><span>Sensores</span><span>Redes Industriais</span>
+              </div>
+              <div class="pedestal-actions">
+                <a id="artifactFilterLink" class="btn btn-sm btn-primary" href="#projetos" data-apply-filter="embedded" data-i18n="art_filter_cta">Filtrar projetos desta área ↓</a>
+                <a id="artifactDownloadBb" class="btn btn-sm btn-ghost mono" href="./assets/artifact_pcb_anvil.bbmodel" download>.bbmodel ↓</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-tag mono">02 // PROJETOS</span>
+            <h2 data-i18n="projects_title">Projetos Públicos em Destaque</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filtrar projetos">
+            <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
+            <button class="filter-btn" data-filter="embedded" data-i18n="filter_embedded">Embarcados</button>
+            <button class="filter-btn" data-filter="software" data-i18n="filter_software">Software &amp; Web</button>
+            <button class="filter-btn" data-filter="ai" data-i18n="filter_ai">Otimização &amp; IA</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card project-card tilt-card" data-category="ai software">
+            <div class="project-top">
+              <span class="project-badge badge-gold mono">TCC · Python / Go</span>
+              <a class="project-link mono" href="https://github.com/AndreyMatBram/RPGIaGeneration" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <h3>RPGIaGeneration</h3>
+            <p data-i18n="proj_tcc">
+              Motor de otimização com algoritmos genéticos que gera inimigos adaptativos para RPGs dentro de restrições de atributos (level cap). Inclui benchmark entre Python e Go que embasou a reescrita otimizada em Python.
+            </p>
+            <div class="tags mono"><span>Python</span><span>Go</span><span>Algoritmos Genéticos</span><span>Otimização</span></div>
+          </article>
+
+          <article class="card project-card tilt-card" data-category="software">
+            <div class="project-top">
+              <span class="project-badge badge-ember mono">Chrome Web Store</span>
+              <a class="project-link mono" href="https://github.com/AndreyMatBram/SlothforgeReSkin" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <h3>SlothforgeReSkin</h3>
+            <p data-i18n="proj_reskin">
+              Extensão publicada na Chrome Web Store que substitui a ficha padrão do Roll20 por HTML customizado, inserido em tempo real na página. Preserva as interações nativas sem interferir no servidor.
+            </p>
+            <div class="tags mono"><span>JavaScript</span><span>Chrome Extension</span><span>DOM Injection</span></div>
+          </article>
+
+          <article class="card project-card tilt-card" data-category="software">
+            <div class="project-top">
+              <span class="project-badge badge-ember mono">Go · Multiplataforma</span>
+              <a class="project-link mono" href="https://github.com/AndreyMatBram/SlothDownloader" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <h3>SlothDownloader</h3>
+            <p data-i18n="proj_dl">
+              Gerenciador de downloads multiplataforma em Go, com 1 a 32 conexões HTTP paralelas, retomada automática, gráfico de velocidade ao vivo e suporte a BitTorrent.
+            </p>
+            <div class="tags mono"><span>Go</span><span>HTTP Paralelo</span><span>BitTorrent</span><span>Multiplataforma</span></div>
+          </article>
+
+          <article class="card project-card tilt-card" data-category="ai software">
+            <div class="project-top">
+              <span class="project-badge badge-gold mono">Python · Procedural</span>
+              <a class="project-link mono" href="https://github.com/AndreyMatBram/Nations_Expanding_Simulator" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <h3>Nations_Expanding_Simulator</h3>
+            <p data-i18n="proj_nations">
+              Gerador procedural de mapas políticos, biomas e relevo para mundos de RPG. Simula em tempo real expansão, guerra e diplomacia entre as nações geradas.
+            </p>
+            <div class="tags mono"><span>Python</span><span>Geração Procedural</span><span>Simulação</span></div>
+          </article>
+
+          <article class="card project-card tilt-card" data-category="embedded">
+            <div class="project-top">
+              <span class="project-badge badge-ember mono">C++ · Embarcados</span>
+              <a class="project-link mono" href="https://github.com/AndreyMatBram/Goteja" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <h3>Goteja</h3>
+            <p data-i18n="proj_goteja">
+              Sistema de gotejamento automatizado para irrigação. Projeto voltado a sistemas embarcados, controle e automação.
+            </p>
+            <div class="tags mono"><span>C++</span><span>Embarcados</span><span>Automação</span></div>
+          </article>
+
+          <article class="card project-card tilt-card" data-category="ai">
+            <div class="project-top">
+              <span class="project-badge badge-gold mono">Python · PDI</span>
+              <a class="project-link mono" href="https://github.com/AndreyMatBram/FingerPrint" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <h3>FingerPrint</h3>
+            <p data-i18n="proj_fp">
+              Análise e processamento digital de imagens com duas abordagens distintas para identificação e comparação de impressões digitais.
+            </p>
+            <div class="tags mono"><span>Python</span><span>Visão Computacional</span><span>PDI</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETÊNCIAS -->
+    <section id="competencias" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag mono">03 // STACK</span>
+          <h2 data-i18n="skills_title">Competências por Área</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="card skill-card">
+            <div class="skill-icon mono">PCB</div>
+            <h3 data-i18n="skill_1_title">Sistemas Embarcados e Hardware</h3>
+            <p data-i18n="skill_1_desc">
+              Sistemas embarcados, microcontroladores, sistemas digitais, arquitetura de computadores, eletrônica analógica e industrial, circuitos elétricos, sensores e condicionamento de sinais, robótica e redes industriais/supervisórios.
+            </p>
+            <div class="tags mono">
+              <span>C / C++</span><span>Microcontroladores</span><span>Sensores</span><span>Redes Industriais</span>
+            </div>
+          </article>
+
+          <article class="card skill-card">
+            <div class="skill-icon mono">DEV</div>
+            <h3 data-i18n="skill_2_title">Tecnologia e Desenvolvimento</h3>
+            <p data-i18n="skill_2_desc">
+              Desenvolvimento backend, integração entre sistemas via APIs REST (Flask), manutenção controlada de código legado, análise de requisitos, validação de entregas e suporte a sistemas em produção.
+            </p>
+            <div class="tags mono">
+              <span>Python</span><span>Go</span><span>C#</span><span>JavaScript</span><span>Flask</span><span>Docker</span><span>Git</span>
+            </div>
+          </article>
+
+          <article class="card skill-card">
+            <div class="skill-icon mono">OPT</div>
+            <h3 data-i18n="skill_3_title">Dados, Processos e Otimização</h3>
+            <p data-i18n="skill_3_desc">
+              Modelagem de problemas com restrições, algoritmos genéticos, identificação de gargalos, análise de causa raiz, controle de processos e manipulação de dados estruturados.
+            </p>
+            <div class="tags mono">
+              <span>PostgreSQL</span><span>MySQL</span><span>Pandas</span><span>NumPy</span><span>Algoritmos Genéticos</span>
+            </div>
+          </article>
+
+          <article class="card skill-card">
+            <div class="skill-icon mono">3D+</div>
+            <h3 data-i18n="skill_4_title">Suporte, 3D e Fundamentos Industriais</h3>
+            <p data-i18n="skill_4_desc">
+              Diagnóstico estruturado de falhas, manutenção de equipamentos, leitura e desenho técnico (AutoCAD), noções de programação CNC em código G, modelagem 3D (Blockbench e Blender) e impressão 3D.
+            </p>
+            <div class="tags mono">
+              <span>Blockbench</span><span>Blender</span><span>Godot</span><span>AutoCAD</span><span>CNC / 3D Print</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAJETÓRIA & SOBRE -->
+    <section id="trajetoria" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag mono">04 // TRAJETÓRIA</span>
+          <h2 data-i18n="exp_title">Experiência, Formação &amp; Certificações</h2>
+        </div>
+
+        <div class="about-facts-row">
+          <div class="fact-card">
+            <span class="fact-label mono" data-i18n="fact_edu_label">Formação</span>
+            <strong data-i18n="fact_edu_val">Eng. da Computação — IFSP Birigui</strong>
+            <span class="fact-sub" data-i18n="fact_edu_sub">Disciplinas concluídas · TCC defendido · Mar/2027</span>
+          </div>
+          <div class="fact-card">
+            <span class="fact-label mono" data-i18n="fact_grad_label">Pós-graduação</span>
+            <strong data-i18n="fact_grad_val">Aluno Especial de Mestrado — UNESP</strong>
+            <span class="fact-sub" data-i18n="fact_grad_sub">6 meses em otimização e pesquisa aplicada <br> não finalizado</span>
+          </div>
+          <div class="fact-card">
+            <span class="fact-label mono" data-i18n="fact_lang_label">Idioma</span>
+            <strong>EF SET C2 — 77/100</strong>
+            <span class="fact-sub">Listening C2 · Reading C2 · Speaking C1</span>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="card timeline-item">
+            <div class="timeline-head">
+              <div>
+                <h3>OnDigital</h3>
+                <span class="timeline-role" data-i18n="exp_1_role">Desenvolvedor de Software (Freelancer)</span>
+              </div>
+              <span class="timeline-date mono" data-i18n="exp_1_date">Jan 2026 – Atual</span>
+            </div>
+            <ul class="timeline-list">
+              <li data-i18n="exp_1_b1">Desenvolvimento, manutenção e correção de funcionalidades em sistema real em produção.</li>
+              <li data-i18n="exp_1_b2">Ajustes controlados em código legado com validação prévia para evitar regressões.</li>
+              <li data-i18n="exp_1_b3">Atendimento a ocorrências urgentes: reprodução, causa raiz, correção e acompanhamento.</li>
+            </ul>
+          </article>
+
+          <article class="card timeline-item">
+            <div class="timeline-head">
+              <div>
+                <h3>LabStudio — IFSP Campus Birigui</h3>
+                <span class="timeline-role" data-i18n="exp_2_role">Assistente Técnico</span>
+              </div>
+              <span class="timeline-date mono">Fev 2024 – Jul 2024</span>
+            </div>
+            <ul class="timeline-list">
+              <li data-i18n="exp_2_b1">Organização, conservação e manutenção de equipamentos e infraestrutura técnica do laboratório.</li>
+              <li data-i18n="exp_2_b2">Suporte técnico a professores, alunos e equipes em demandas de hardware e software.</li>
+              <li data-i18n="exp_2_b3">Planejamento e operação técnica de eventos acadêmicos e transmissões ao vivo institucionais.</li>
+            </ul>
+          </article>
+
+          <article class="card timeline-item">
+            <div class="timeline-head">
+              <div>
+                <h3 data-i18n="cert_title">Cursos e Certificações</h3>
+                <span class="timeline-role">INPI · Sebrae · IFSP · EF SET</span>
+              </div>
+              <span class="timeline-date mono">2023 – 2026</span>
+            </div>
+            <ul class="timeline-list">
+              <li><strong>EF SET English Certificate (2026):</strong> C2 Proficiente (77/100 — Listening C2, Reading C2, Speaking C1).</li>
+              <li><strong>Propriedade Intelectual (INPI / Sebrae, 2023):</strong> Negócios de Base Tecnológica (20h) e Base Tradicional (12h).</li>
+              <li><strong>IFSP Campus Birigui (2023):</strong> Programação em Código G para Centros de Usinagem CNC e Impressão 3D na Prática.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section section-alt">
+      <div class="container">
+        <div class="card contact-box">
+          <img src="./assets/SlothCircleIcon.png" alt="SlothForge" class="contact-emblem" />
+          <span class="section-tag mono">05 // CONTATO</span>
+          <h2 data-i18n="contact_title">Vamos forjar algo juntos?</h2>
+          <p class="contact-desc" data-i18n="contact_desc">
+            Aberto a oportunidades de Trainee e Júnior em software, sistemas embarcados/hardware, dados e operações, e a colaborações em projetos reais. Disponibilidade imediata para presencial, híbrido e remoto, com CNH AB e disposição para viagens.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:brambillamatheusandrey@gmail.com">brambillamatheusandrey@gmail.com</a>
+            <button id="copyEmailFooter" class="btn btn-ghost" type="button" data-email="brambillamatheusandrey@gmail.com" data-i18n="cta_copy_email">Copiar E-mail</button>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/andrey-matheus-brambilla-b2037421a/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/AndreyMatBram" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/andreybrambilla/" target="_blank" rel="noopener">Instagram ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner mono">
+      <span>© 2026 Andrey Matheus Brambilla · SlothForge</span>
+      <span data-i18n="footer_note">Modelos 3D voxel criados em Blockbench · GitHub Pages</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+  <script src="./script.js"></script>
+</body>
+</html>
