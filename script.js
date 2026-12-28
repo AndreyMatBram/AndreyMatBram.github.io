@@ -195,8 +195,8 @@ const heroPresets = {
     badge: { pt: 'IDENTIDADE SLOTHFORGE', en: 'SLOTHFORGE IDENTITY' },
     title: { pt: 'Mascote Preguiça', en: 'Sloth Mascot' },
     desc: {
-      pt: 'Baseado no SlothCircleIcon: calma analítica para diagnosticar causa raiz e resolver problemas complexos.',
-      en: 'Based on SlothCircleIcon: calm, analytical root-cause diagnosis for complex engineering problems.'
+      pt: 'Baseado na Preguiça: calma analítica para diagnosticar causa raiz e resolver problemas complexos.',
+      en: 'Based on Sloths: calm, analytical root-cause diagnosis for complex engineering problems.'
     }
   }
 };
